@@ -1,4 +1,4 @@
-import {tools} from './checks.js';
+import {tools} from './checks.js?v=4';
 
 const byId=id=>document.getElementById(id);
 const build=(tag,text)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;return node;};
