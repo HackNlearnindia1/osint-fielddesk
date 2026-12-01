@@ -1,3 +1,4 @@
+import {profileAddress,readPublicProfile} from './profile-source.js';
 import {searchBusinessSources} from './business-sources.js';
 
 const result=(label,value,basis,source=null)=>({label,value,basis,source,privateValue:false});
@@ -57,6 +58,8 @@ async function crossref(query){
 }
 
 export async function searchPublic({query:raw}){
+ const profile=profileAddress(raw);
+ if(profile)return readPublicProfile(profile);
  const fields=raw.split('|');
  if(fields.length===2){
   const query=publicQuery(fields[0]);
