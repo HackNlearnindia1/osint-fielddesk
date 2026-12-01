@@ -1,4 +1,4 @@
-import {searchPublic} from './public-search.js';
+import {searchPublic} from './public-search.js?v=7';
 
 const byId=id=>document.getElementById(id);
 const build=(tag,text)=>{const node=document.createElement(tag);node.textContent=text;return node;};
