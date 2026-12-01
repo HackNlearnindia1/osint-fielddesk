@@ -3,38 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Mobile OSINT workspace for evidence-backed checks and source-linked reports.">
+<meta name="description" content="Search public topics and view source-linked results.">
 <title>OSINT Fielddesk</title>
-<link rel="stylesheet" href="styles.css">
-<script defer src="vendor/phone.js"></script>
-<script defer src="vendor/exifr.js"></script>
-<script type="module" src="app.js?v=5"></script>
+<link rel="stylesheet" href="styles.css?v=6">
+<script type="module" src="app.js?v=6"></script>
 </head>
 <body>
-<header><a href="./" class="brand"><span class="mark" aria-hidden="true">OF</span> OSINT Fielddesk</a><button id="open-case" class="quiet" type="button">Case report <span id="case-count">0</span></button></header>
+<header><a href="./" class="brand"><span class="mark" aria-hidden="true">OF</span> OSINT Fielddesk</a></header>
 <main class="layout">
-<nav id="tools" aria-label="Investigation tools"></nav>
-<section class="workspace" aria-labelledby="tool-title">
-<h1 id="tool-title"></h1>
-<p id="tool-description" class="muted"></p>
-<form id="tool-form">
-<div id="fields"></div>
-<button id="analyze" type="submit">Run check</button>
+<section class="workspace" aria-labelledby="title">
+<h1 id="title">Public Search</h1>
+<p id="search-help" class="muted">Search a public topic, business, website or question across Wikipedia and Crossref.</p>
+<form id="search-form" role="search">
+<label for="query" class="visually-hidden">Search query</label>
+<input id="query" name="query" type="search" aria-describedby="search-help" placeholder="Type a public search query" required minlength="3" maxlength="250">
+<button id="search" type="submit">Search</button>
 </form>
 <p id="feedback" role="status"></p>
-<section id="candidates" hidden aria-labelledby="candidate-heading"><h2 id="candidate-heading">Choose a business</h2><div id="candidate-list"></div></section>
 <section id="results" hidden aria-labelledby="result-title">
-<div class="result-heading"><h2 id="result-title">Findings</h2><button id="add-case" class="quiet" type="button">Add to case</button></div>
+<h2 id="result-title">Search results</h2>
 <p id="checked-at" class="muted"></p>
 <div id="findings"></div>
 </section>
 </section>
 </main>
-<dialog id="case-panel" aria-labelledby="case-title">
-<div class="result-heading"><h2 id="case-title">Case report</h2><button id="close-case" class="quiet" type="button">Close</button></div>
-<div id="case-items"></div>
-<label class="check"><input id="redact" type="checkbox" checked> Hide values marked private in the export</label>
-<button id="download" type="button">Download report</button>
-</dialog>
 </body>
 </html>
