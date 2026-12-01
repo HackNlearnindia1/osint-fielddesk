@@ -1,4 +1,4 @@
-import {searchPublic} from './public-search.js?v=7';
+import {searchPublic} from './public-search.js?v=8';
 
 const byId=id=>document.getElementById(id);
 const build=(tag,text)=>{const node=document.createElement(tag);node.textContent=text;return node;};
@@ -13,16 +13,28 @@ byId('search-form').onsubmit=async event=>{
   const findings=await searchPublic({query:byId('query').value});
   const container=byId('findings');
   container.replaceChildren();
-  for(const {label,value,basis,source} of findings){
-   const row=build('article','');row.className='finding';
-   row.append(build('h3',label),build('p',value));
-   const detail=build('small',basis);
-   if(source){
-    const link=build('a','View source');
-    link.href=source;link.target='_blank';link.rel='noopener noreferrer';
-    detail.append(' · ',link);
+  const groups=new Map();
+  for(const finding of findings){
+   const provider=finding.provider||'Source';
+   if(!groups.has(provider))groups.set(provider,[]);
+   groups.get(provider).push(finding);
+  }
+  for(const [provider,rows] of groups){
+   const section=build('section','');
+   section.className='source-group';
+   const heading=build('h3',provider);
+   section.append(heading);
+   for(const {label,value,basis,source} of rows){
+    const row=build('article','');row.className='finding';
+    if(source){
+     const link=build('a',label);
+     link.href=source;link.target='_blank';link.rel='noopener noreferrer';
+     row.append(build('h4',''));row.firstChild.append(link);
+    }else if(label!==provider)row.append(build('h4',label));
+    row.append(build('p',value),build('small',basis));
+    section.append(row);
    }
-   row.append(detail);container.append(row);
+   container.append(section);
   }
   byId('checked-at').textContent='Checked '+new Date().toLocaleString();
   byId('results').hidden=false;

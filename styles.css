@@ -24,3 +24,10 @@ input{flex:1;min-width:0;background:var(--page);color:var(--text);border:1px sol
 .finding p{line-height:1.55}
 a{color:var(--accent)}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.source-group{border:1px solid var(--line);border-radius:12px;margin:0 0 14px;padding:15px 18px}
+.source-group h3{font-size:.94rem;color:var(--muted);margin:0}
+.finding h4{font-size:1.08rem;margin:0 0 5px;line-height:1.45}
+.finding h4 a{text-decoration:none}
+.finding h4 a:hover{text-decoration:underline}
+.finding:last-child{padding-bottom:0}
+@media(max-width:430px){.source-group{padding:12px}.workspace form{gap:7px}.workspace form button{padding-inline:12px}}

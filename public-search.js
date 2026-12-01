@@ -64,17 +64,17 @@ export async function searchPublic({query:raw}){
   if(!/^\+\d{7,15}$/.test(phone))throw Error('For a business number check, enter Business name | +country code and number.');
   try{
    const matches=await searchBusinessSources(query,phone);
-   return matches.length?matches:[result('Wikidata','No matching business record','No matching business with a listed headquarters and website')];
-  }catch(error){return [result('Wikidata','Could not verify',error.message==='Source rate limit'?'Source rate limit':'Source unavailable or timed out')];}
+   return (matches.length?matches:[result('Wikidata','No matching business record','No matching business with a listed headquarters and website')]).map(row=>({...row,provider:'Wikidata'}));
+  }catch(error){return [{...result('Wikidata','Could not verify',error.message==='Source rate limit'?'Source rate limit':'Source unavailable or timed out'),provider:'Wikidata'}];}
  }
  const query=publicQuery(raw);
  const statuses=await Promise.allSettled([wikipedia(query),crossref(query),searchBusinessSources(query)]);
  const findings=[];
  for(const [index,source] of ['Wikipedia','Crossref','Wikidata'].entries()){
   const status=statuses[index];
-  if(status.status==='rejected')findings.push(result(source,'Could not verify',status.reason?.message==='Source rate limit'?'Source rate limit':'Source unavailable or timed out'));
-  else if(!status.value.length)findings.push(result(source,'No results found','The source returned no matching records'));
-  else findings.push(...status.value);
+  if(status.status==='rejected')findings.push({...result(source,'Could not verify',status.reason?.message==='Source rate limit'?'Source rate limit':'Source unavailable or timed out'),provider:source});
+  else if(!status.value.length)findings.push({...result(source,'No results found','The source returned no matching records'),provider:source});
+  else findings.push(...status.value.map(row=>({...row,provider:source})));
  }
  return findings;
 }
