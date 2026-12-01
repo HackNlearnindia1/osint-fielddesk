@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="styles.css">
 <script defer src="vendor/phone.js"></script>
 <script defer src="vendor/exifr.js"></script>
-<script type="module" src="app.js?v=4"></script>
+<script type="module" src="app.js?v=5"></script>
 </head>
 <body>
 <header><a href="./" class="brand"><span class="mark" aria-hidden="true">OF</span> OSINT Fielddesk</a><button id="open-case" class="quiet" type="button">Case report <span id="case-count">0</span></button></header>
@@ -25,6 +25,7 @@
 <section id="candidates" hidden aria-labelledby="candidate-heading"><h2 id="candidate-heading">Choose a business</h2><div id="candidate-list"></div></section>
 <section id="results" hidden aria-labelledby="result-title">
 <div class="result-heading"><h2 id="result-title">Findings</h2><button id="add-case" class="quiet" type="button">Add to case</button></div>
+<p id="checked-at" class="muted"></p>
 <div id="findings"></div>
 </section>
 </section>

@@ -14,6 +14,8 @@ Open http://localhost:8000. Use HTTPS when hosting outside localhost to enable t
 
 ## Coverage
 
+- Public Search returns live Wikipedia articles and Crossref publications. Optional TXT/Markdown preview is local; only text the user chooses and submits is sent to the sources.
+
 - Name Lookup finds public business records on Wikidata by business name and optional headquarters city.
 - Phone Check describes numbering format and region using bundled metadata.
 - Photo Privacy reads supported EXIF fields on-device.

@@ -1,3 +1,4 @@
+import {searchPublic} from './public-search.js';
 import {businessCandidates,businessDetails} from './business-lookup.js';
 
 const evidence=(label,value,basis,source=null,privateValue=false)=>({label,value:String(value),basis,source,privateValue});
@@ -42,6 +43,7 @@ function profile({profile}){
 }
 
 export const tools=[
+ {id:'public-search',label:'Public Search',description:'Search Wikipedia and Crossref for a public topic, business, website or question. Only the query you submit is sent to those sources.',fields:[['query','Search query','textarea']],run:searchPublic,textPreview:true},
  {id:'business-lookup',label:'Name Lookup',description:'Find public business records in Wikidata by name and optional headquarters city. Choose a record to see its sources.',fields:[['name','Business name','text'],['city','Headquarters city (optional)','optional-text']],run:({name,city})=>businessCandidates(name,city),select:businessDetails},
  {id:'phone',label:'Phone Check',description:'Check numbering format and region. Enter an international number or select its country.',fields:[['number','Phone number','tel'],['region','Country for local numbers','region']],run:phone},
  {id:'photo',label:'Photo Privacy',description:'Inspect embedded GPS, camera and date metadata in a photo you can review.',fields:[['file','Photo','file','image/*']],run:photo},

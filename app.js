@@ -1,4 +1,4 @@
-import {tools} from './checks.js?v=4';
+import {tools} from './checks.js?v=5';
 
 const byId=id=>document.getElementById(id);
 const build=(tag,text)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;return node;};
@@ -40,6 +40,35 @@ function choose(tool){
   label.append(input);
   form.append(label);
  }
+ if(tool.textPreview){
+  const label=build('label','Preview a text file');
+  const file=build('input');file.type='file';file.accept='.txt,.md,text/plain,text/markdown';
+  label.append(file);form.append(label);
+  const preview=build('textarea');preview.readOnly=true;preview.hidden=true;
+  preview.setAttribute('aria-label','Select text to search');
+  const use=build('button','Use selected text');use.type='button';use.className='quiet';use.hidden=true;
+  file.onchange=async()=>{
+   preview.hidden=use.hidden=true;
+   const selected=file.files[0];
+   if(!selected)return;
+   if(!/\.(txt|md)$/i.test(selected.name)||selected.size>65536){
+    byId('feedback').textContent='Choose a TXT or Markdown file up to 64 KB.';return;
+   }
+   try{
+    const text=await selected.text();
+    if(current!==tool||file.files[0]!==selected)return;
+    preview.value=text;preview.hidden=use.hidden=false;
+    byId('feedback').textContent='Select the public text you want to search. The file stays on this device.';
+   }catch{if(current===tool)byId('feedback').textContent='The text file could not be read.';}
+  };
+  use.onclick=()=>{
+   const text=preview.value.slice(preview.selectionStart,preview.selectionEnd).trim();
+   if(!text||text.length>250){byId('feedback').textContent='Select 3–250 characters from the preview.';return;}
+   const query=form.querySelector('[name="query"]');query.value=text;query.focus();
+   byId('feedback').textContent='Review the query, then run the check.';
+  };
+  form.append(preview,use);
+ }
 }
 
 for(const tool of tools){
@@ -70,6 +99,7 @@ byId('tool-form').onsubmit=async event=>{
 
 function showFindings(tool,findings){
  lastRun={tool:tool.label,checkedAt:new Date().toISOString(),findings};
+ byId('checked-at').textContent='Checked '+new Date(lastRun.checkedAt).toLocaleString();
  renderFindings(findings);
  byId('results').hidden=false;
  byId('add-case').disabled=false;
